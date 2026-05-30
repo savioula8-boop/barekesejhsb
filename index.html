@@ -1,0 +1,1867 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <style>
+        /* ALL your CSS goes here including the hero slideshow CSS */
+        .hero {
+            position: relative;
+            overflow: hidden;
+        }
+
+        .slideshow {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+        }
+
+        .slide {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            opacity: 0;
+            transition: opacity 1.5s ease-in-out;
+        }
+
+        .slide.active {
+            opacity: 1;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.5);
+            z-index: 1;
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 2;
+        }
+    </style>
+
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BAREKESE D/A JUNIOR HIGH SCHOOL 'B' - Study To Be Approved</title>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=Inter:wght@300;400;500;600;700&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --primary: #1a5f2a;
+            --primary-light: #2d8a42;
+            --secondary: #d4a017;
+            --accent: #c41e3a;
+            --dark: #1a1a2e;
+            --light: #f8f9fa;
+            --gray: #6c757d;
+            --kente-red: #c41e3a;
+            --kente-gold: #d4a017;
+            --kente-green: #1a5f2a;
+            --kente-black: #1a1a2e;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            color: var(--dark);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        h1,
+        h2,
+        h3,
+        h4 {
+            font-family: 'Playfair Display', serif;
+        }
+
+        /* Scrollbar */
+        ::-webkit-scrollbar {
+            width: 10px;
+        }
+
+        ::-webkit-scrollbar-track {
+            background: var(--light);
+        }
+
+        ::-webkit-scrollbar-thumb {
+            background: var(--primary);
+            border-radius: 5px;
+        }
+
+        /* Navigation */
+        .navbar {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            z-index: 1000;
+            box-shadow: 0 2px 20px rgba(0, 0, 0, 0.1);
+            transition: all 0.3s ease;
+        }
+
+        .nav-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            height: 80px;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .logo-icon {
+            width: 50px;
+            height: 50px;
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 1.5rem;
+            font-weight: bold;
+        }
+
+        .logo-text h3 {
+            font-size: 1.1rem;
+            color: var(--primary);
+            line-height: 1.2;
+        }
+
+        .logo-text span {
+            font-size: 0.75rem;
+            color: var(--gray);
+            font-family: 'Inter', sans-serif;
+        }
+
+        .nav-links {
+            display: flex;
+            list-style: none;
+            gap: 2.5rem;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: var(--dark);
+            font-weight: 500;
+            font-size: 0.95rem;
+            position: relative;
+            transition: color 0.3s;
+        }
+
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: var(--secondary);
+            transition: width 0.3s;
+        }
+
+        .nav-links a:hover {
+            color: var(--primary);
+        }
+
+        .nav-links a:hover::after {
+            width: 100%;
+        }
+
+        .mobile-menu-btn {
+            display: none;
+            background: none;
+            border: none;
+            font-size: 1.5rem;
+            cursor: pointer;
+            color: var(--primary);
+        }
+
+        /* Hero Section */
+        .hero {
+            min-height: 100vh;
+            background: linear-gradient(135deg, rgba(26, 95, 42, 0.9), rgba(26, 26, 46, 0.8)),
+                url('https://images.unsplash.com/photo-1523050854058-8df90110c9f1?ixlib=rb-4.0.3&auto=format&fit=crop&w=1920&q=80') center/cover;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            color: white;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            height: 150px;
+            background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1440 320'%3E%3Cpath fill='%23f8f9fa' fill-opacity='1' d='M0,96L48,112C96,128,192,160,288,160C384,160,480,128,576,122.7C672,117,768,139,864,154.7C960,171,1056,181,1152,165.3C1248,149,1344,107,1392,85.3L1440,64L1440,320L1392,320C1344,320,1248,320,1152,320C1056,320,960,320,864,320C768,320,672,320,576,320C480,320,384,320,288,320C192,320,96,320,48,320L0,320Z'%3E%3C/path%3E%3C/svg%3E") no-repeat bottom;
+            background-size: cover;
+        }
+
+        .hero-content {
+            max-width: 800px;
+            padding: 2rem;
+            animation: fadeInUp 1s ease;
+            z-index: 1;
+        }
+
+        .hero-badge {
+            display: inline-block;
+            background: var(--secondary);
+            color: var(--dark);
+            padding: 0.5rem 1.5rem;
+            border-radius: 50px;
+            font-weight: 600;
+            font-size: 0.9rem;
+            margin-bottom: 1.5rem;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+        }
+
+        .hero h1 {
+            font-size: 3.5rem;
+            margin-bottom: 1rem;
+            line-height: 1.2;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
+        }
+
+        .hero p {
+            font-size: 1.25rem;
+            margin-bottom: 2rem;
+            opacity: 0.95;
+            max-width: 600px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .hero-buttons {
+            display: flex;
+            gap: 1rem;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        .btn {
+            padding: 1rem 2.5rem;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            display: inline-block;
+            cursor: pointer;
+            border: none;
+            font-size: 1rem;
+        }
+
+        .btn-primary {
+            background: var(--secondary);
+            color: var(--dark);
+        }
+
+        .btn-primary:hover {
+            background: #b8941f;
+            transform: translateY(-3px);
+            box-shadow: 0 10px 30px rgba(212, 160, 23, 0.3);
+        }
+
+        .btn-outline {
+            background: transparent;
+            color: white;
+            border: 2px solid white;
+        }
+
+        .btn-outline:hover {
+            background: white;
+            color: var(--primary);
+            transform: translateY(-3px);
+        }
+
+        /* Stats Bar */
+        .stats-bar {
+            background: white;
+            padding: 3rem 2rem;
+            margin-top: -50px;
+            position: relative;
+            z-index: 10;
+            max-width: 1000px;
+            margin-left: auto;
+            margin-right: auto;
+            border-radius: 20px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.1);
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 2rem;
+            text-align: center;
+        }
+
+        .stat-item h3 {
+            font-size: 2.5rem;
+            color: var(--primary);
+            font-family: 'Inter', sans-serif;
+            font-weight: 700;
+        }
+
+        .stat-item p {
+            color: var(--gray);
+            font-size: 0.9rem;
+            margin-top: 0.5rem;
+        }
+
+        /* Section Styles */
+        section {
+            padding: 5rem 2rem;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .section-header {
+            text-align: center;
+            margin-bottom: 4rem;
+        }
+
+        .section-header h2 {
+            font-size: 2.5rem;
+            color: var(--dark);
+            margin-bottom: 1rem;
+            position: relative;
+            display: inline-block;
+        }
+
+        .section-header h2::after {
+            content: '';
+            position: absolute;
+            bottom: -10px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 60px;
+            height: 4px;
+            background: var(--secondary);
+            border-radius: 2px;
+        }
+
+        .section-header p {
+            color: var(--gray);
+            max-width: 600px;
+            margin: 1.5rem auto 0;
+        }
+
+        /* About Section */
+        .about {
+            background: var(--light);
+        }
+
+        .about-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 4rem;
+            align-items: center;
+        }
+
+        .about-image {
+            position: relative;
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.15);
+        }
+
+        .about-image img {
+            width: 100%;
+            height: 500px;
+            object-fit: cover;
+            transition: transform 0.5s;
+        }
+
+        .about-image:hover img {
+            transform: scale(1.05);
+        }
+
+        .about-image::before {
+            content: '';
+            position: absolute;
+            top: -20px;
+            left: -20px;
+            width: 100px;
+            height: 100px;
+            background: var(--secondary);
+            border-radius: 20px;
+            z-index: -1;
+        }
+
+        .about-image::after {
+            content: '';
+            position: absolute;
+            bottom: -20px;
+            right: -20px;
+            width: 100px;
+            height: 100px;
+            background: var(--primary);
+            border-radius: 20px;
+            z-index: -1;
+        }
+
+        .about-content h3 {
+            font-size: 2rem;
+            margin-bottom: 1rem;
+            color: var(--primary);
+        }
+
+        .about-content p {
+            margin-bottom: 1.5rem;
+            color: var(--gray);
+        }
+
+        .values-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1.5rem;
+            margin-top: 2rem;
+        }
+
+        .value-card {
+            background: white;
+            padding: 1.5rem;
+            border-radius: 15px;
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.05);
+            transition: transform 0.3s;
+        }
+
+        .value-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .value-card i {
+            font-size: 2rem;
+            color: var(--secondary);
+            margin-bottom: 0.5rem;
+        }
+
+        .value-card h4 {
+            font-size: 1.1rem;
+            margin-bottom: 0.5rem;
+        }
+
+        /* Programs Section */
+        .programs-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 2rem;
+        }
+
+        .program-card {
+            background: white;
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+            transition: all 0.3s ease;
+            border: 1px solid rgba(0, 0, 0, 0.05);
+        }
+
+        .program-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.15);
+        }
+
+        .program-header {
+            padding: 2rem;
+            background: linear-gradient(135deg, var(--primary), var(--primary-light));
+            color: white;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .program-header::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            right: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle, rgba(255, 255, 255, 0.1) 0%, transparent 70%);
+        }
+
+        .program-header i {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+            display: block;
+        }
+
+        .program-header h3 {
+            font-size: 1.3rem;
+            position: relative;
+        }
+
+        .program-body {
+            padding: 2rem;
+        }
+
+        .program-body ul {
+            list-style: none;
+        }
+
+        .program-body li {
+            padding: 0.5rem 0;
+            border-bottom: 1px solid #eee;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .program-body li:last-child {
+            border-bottom: none;
+        }
+
+        .program-body li i {
+            color: var(--secondary);
+        }
+
+        /* Staff Section */
+        .staff {
+            background: linear-gradient(135deg, var(--dark), #2d2d44);
+            color: white;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .staff::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23ffffff' fill-opacity='0.03'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+        }
+
+        .staff .section-header h2 {
+            color: white;
+        }
+
+        .staff-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 2rem;
+            position: relative;
+            z-index: 1;
+        }
+
+        .staff-card {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            border-radius: 20px;
+            padding: 2rem 1.5rem;
+            text-align: center;
+            transition: all 0.3s;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .staff-card:hover {
+            background: rgba(255, 255, 255, 0.15);
+            transform: translateY(-5px);
+        }
+
+        .staff-avatar {
+            width: 100px;
+            height: 100px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, var(--secondary), var(--accent));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 1.5rem;
+            font-size: 2.5rem;
+            color: white;
+        }
+
+        .staff-card h4 {
+            font-size: 1.2rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .staff-card .role {
+            color: var(--secondary);
+            font-size: 0.9rem;
+            font-weight: 600;
+        }
+
+        .staff-card .subject {
+            color: rgba(255, 255, 255, 0.7);
+            font-size: 0.85rem;
+            margin-top: 0.5rem;
+        }
+
+        /* Gallery Section */
+        .gallery-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            grid-auto-rows: 250px;
+            gap: 1rem;
+        }
+
+        .gallery-item {
+            border-radius: 15px;
+            overflow: hidden;
+            position: relative;
+            cursor: pointer;
+        }
+
+        .gallery-item img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s;
+        }
+
+        .gallery-item:hover img {
+            transform: scale(1.1);
+        }
+
+        .gallery-item::after {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(to top, rgba(0, 0, 0, 0.7), transparent);
+            opacity: 0;
+            transition: opacity 0.3s;
+        }
+
+        .gallery-item:hover::after {
+            opacity: 1;
+        }
+
+        .gallery-item span {
+            position: absolute;
+            bottom: 1rem;
+            left: 1rem;
+            color: white;
+            font-weight: 600;
+            z-index: 2;
+            opacity: 0;
+            transition: opacity 0.3s;
+        }
+
+        .gallery-item:hover span {
+            opacity: 1;
+        }
+
+        .gallery-item.tall {
+            grid-row: span 2;
+        }
+
+        .gallery-item.wide {
+            grid-column: span 2;
+        }
+
+        /* Admissions */
+        .admissions {
+            background: linear-gradient(135deg, #f8f9fa, #e9ecef);
+        }
+
+        .admissions-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 4rem;
+            align-items: center;
+        }
+
+        .admissions-content h3 {
+            font-size: 2rem;
+            margin-bottom: 1rem;
+            color: var(--primary);
+        }
+
+        .timeline {
+            margin-top: 2rem;
+        }
+
+        .timeline-item {
+            display: flex;
+            gap: 1.5rem;
+            margin-bottom: 2rem;
+            position: relative;
+        }
+
+        .timeline-item::before {
+            content: '';
+            position: absolute;
+            left: 20px;
+            top: 50px;
+            width: 2px;
+            height: calc(100% + 1rem);
+            background: var(--secondary);
+        }
+
+        .timeline-item:last-child::before {
+            display: none;
+        }
+
+        .timeline-number {
+            width: 40px;
+            height: 40px;
+            background: var(--secondary);
+            color: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 700;
+            flex-shrink: 0;
+        }
+
+        .timeline-text h4 {
+            font-size: 1.1rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .admissions-form {
+            background: white;
+            padding: 3rem;
+            border-radius: 20px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.1);
+        }
+
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-weight: 500;
+            color: var(--dark);
+        }
+
+        .form-group input,
+        .form-group select,
+        .form-group textarea {
+            width: 100%;
+            padding: 1rem;
+            border: 2px solid #e9ecef;
+            border-radius: 10px;
+            font-family: 'Inter', sans-serif;
+            transition: border-color 0.3s;
+            font-size: 1rem;
+        }
+
+        .form-group input:focus,
+        .form-group select:focus,
+        .form-group textarea:focus {
+            outline: none;
+            border-color: var(--primary);
+        }
+
+        .form-group textarea {
+            resize: vertical;
+            min-height: 120px;
+        }
+
+        /* Contact */
+        .contact-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 4rem;
+        }
+
+        .contact-info h3 {
+            font-size: 2rem;
+            margin-bottom: 1rem;
+        }
+
+        .contact-details {
+            margin-top: 2rem;
+        }
+
+        .contact-item {
+            display: flex;
+            align-items: flex-start;
+            gap: 1rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .contact-item i {
+            width: 50px;
+            height: 50px;
+            background: var(--primary);
+            color: white;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.2rem;
+            flex-shrink: 0;
+        }
+
+        .contact-item h4 {
+            font-size: 1.1rem;
+            margin-bottom: 0.25rem;
+        }
+
+        .contact-item p {
+            color: var(--gray);
+            font-size: 0.95rem;
+        }
+
+        .map-container {
+            background: #e9ecef;
+            border-radius: 20px;
+            height: 100%;
+            min-height: 400px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .map-placeholder {
+            text-align: center;
+            color: var(--gray);
+        }
+
+        .map-placeholder i {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+            color: var(--primary);
+        }
+
+        /* Newsletter */
+        .newsletter {
+            background: linear-gradient(135deg, var(--primary), var(--primary-light));
+            color: white;
+            text-align: center;
+            border-radius: 30px;
+            margin: 2rem auto;
+            padding: 4rem 2rem;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .newsletter::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle, rgba(255, 255, 255, 0.1) 0%, transparent 70%);
+        }
+
+        .newsletter h2 {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+            position: relative;
+        }
+
+        .newsletter p {
+            max-width: 500px;
+            margin: 0 auto 2rem;
+            opacity: 0.9;
+            position: relative;
+        }
+
+        .newsletter-form {
+            display: flex;
+            gap: 1rem;
+            max-width: 500px;
+            margin: 0 auto;
+            position: relative;
+        }
+
+        .newsletter-form input {
+            flex: 1;
+            padding: 1rem 1.5rem;
+            border: none;
+            border-radius: 50px;
+            font-size: 1rem;
+            font-family: 'Inter', sans-serif;
+        }
+
+        .newsletter-form input:focus {
+            outline: none;
+        }
+
+        .newsletter-form .btn {
+            background: var(--secondary);
+            color: var(--dark);
+        }
+
+        /* Footer */
+        footer {
+            background: var(--dark);
+            color: white;
+            padding: 4rem 2rem 2rem;
+        }
+
+        .footer-grid {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: 2fr 1fr 1fr 1fr;
+            gap: 3rem;
+            margin-bottom: 3rem;
+        }
+
+        .footer-brand h3 {
+            font-size: 1.5rem;
+            margin-bottom: 1rem;
+            color: var(--secondary);
+        }
+
+        .footer-brand p {
+            color: rgba(255, 255, 255, 0.7);
+            line-height: 1.8;
+        }
+
+        .footer-links h4 {
+            font-size: 1.1rem;
+            margin-bottom: 1.5rem;
+            color: var(--secondary);
+        }
+
+        .footer-links ul {
+            list-style: none;
+        }
+
+        .footer-links li {
+            margin-bottom: 0.75rem;
+        }
+
+        .footer-links a {
+            color: rgba(255, 255, 255, 0.7);
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+
+        .footer-links a:hover {
+            color: var(--secondary);
+        }
+
+        .social-links {
+            display: flex;
+            gap: 1rem;
+            margin-top: 1.5rem;
+        }
+
+        .social-links a {
+            width: 40px;
+            height: 40px;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            text-decoration: none;
+            transition: all 0.3s;
+        }
+
+        .social-links a:hover {
+            background: var(--secondary);
+            color: var(--dark);
+            transform: translateY(-3px);
+        }
+
+        .footer-bottom {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding-top: 2rem;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            text-align: center;
+            color: rgba(255, 255, 255, 0.5);
+            font-size: 0.9rem;
+        }
+
+        /* Animations */
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .fade-in {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 0.6s ease;
+        }
+
+        .fade-in.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Mobile Responsive */
+        @media (max-width: 968px) {
+            .nav-links {
+                display: none;
+                position: absolute;
+                top: 80px;
+                left: 0;
+                right: 0;
+                background: white;
+                flex-direction: column;
+                padding: 2rem;
+                gap: 1.5rem;
+                box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+            }
+
+            .nav-links.active {
+                display: flex;
+            }
+
+            .mobile-menu-btn {
+                display: block;
+            }
+
+            .hero h1 {
+                font-size: 2.5rem;
+            }
+
+            .stats-bar {
+                grid-template-columns: repeat(2, 1fr);
+                margin: 0 1rem;
+            }
+
+            .about-grid,
+            .admissions-grid,
+            .contact-grid {
+                grid-template-columns: 1fr;
+                gap: 2rem;
+            }
+
+            .programs-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .staff-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .gallery-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .footer-grid {
+                grid-template-columns: 1fr 1fr;
+            }
+        }
+
+        @media (max-width: 576px) {
+            .hero h1 {
+                font-size: 2rem;
+            }
+
+            .stats-bar {
+                grid-template-columns: 1fr 1fr;
+                padding: 2rem 1rem;
+            }
+
+            .staff-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .gallery-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .gallery-item.wide,
+            .gallery-item.tall {
+                grid-column: span 1;
+                grid-row: span 1;
+            }
+
+            .footer-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .newsletter-form {
+                flex-direction: column;
+            }
+
+            .values-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        /* Modal */
+        .modal {
+            display: none;
+            position: fixed;
+            inset: 0;
+            background: rgba(0, 0, 0, 0.9);
+            z-index: 2000;
+            align-items: center;
+            justify-content: center;
+            padding: 2rem;
+        }
+
+        .modal.active {
+            display: flex;
+        }
+
+        .modal-content {
+            max-width: 900px;
+            width: 100%;
+            background: white;
+            border-radius: 20px;
+            overflow: hidden;
+            max-height: 90vh;
+            overflow-y: auto;
+        }
+
+        .modal-header {
+            padding: 2rem;
+            background: var(--primary);
+            color: white;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .modal-close {
+            background: none;
+            border: none;
+            color: white;
+            font-size: 1.5rem;
+            cursor: pointer;
+        }
+
+        .modal-body {
+            padding: 2rem;
+        }
+
+        /* Toast */
+        .toast {
+            position: fixed;
+            bottom: 2rem;
+            right: 2rem;
+            background: var(--primary);
+            color: white;
+            padding: 1rem 2rem;
+            border-radius: 10px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+            transform: translateX(150%);
+            transition: transform 0.3s ease;
+            z-index: 3000;
+        }
+
+        .toast.show {
+            transform: translateX(0);
+        }
+    </style>
+    <base target="_blank">
+</head>
+
+<body>
+
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="logo">
+                <img src="school_logo.jpg" alt="Barekese D/A JHS B Logo" class="logo-icon">
+                <div class="logo-text">
+                    <h3>BAREKESE D/A JHS 'B'</h3>
+                    <span>Study To Be Approved</span>
+                </div>
+            </div>
+            <ul class="nav-links" id="navLinks">
+                <li><a href="#home">Home</a></li>
+                <li><a href="#about">About</a></li>
+                <li><a href="#programs">Programs</a></li>
+                <li><a href="#staff">Staff</a></li>
+                <li><a href="#gallery">Gallery</a></li>
+                <li><a href="#admissions">Admissions</a></li>
+                <li><a href="#contact">Contact</a></li>
+            </ul>
+            <button class="mobile-menu-btn" id="mobileMenuBtn">
+                <i class="fas fa-bars"></i>
+            </button>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero" id="home">
+
+        <!-- Background Slideshow -->
+        <div class="slideshow">
+            <img src="photo1.jpg" class="slide active">
+            <img src="photo2.jpg" class="slide">
+            <img src="photo3.jpg" class="slide">
+            <img src="photo4.jpg" class="slide">
+            <img src="photo5.jpg" class="slide">
+            <img src="Photo6.jpg" class="slide">
+            <img src="Photo7.jpg" class="slide">
+            <img src="Photo8.jpg" class="slide">
+            <img src="Photo9.jpg" class="slide">
+            <img src="Photo10.jpg" class="slide">
+        </div>
+
+        <!-- Your Text Content -->
+        <div class="hero-content">
+            <div class="hero-badge">Ghana Education Service</div>
+            <h1>BAREKESE D/A JUNIOR HIGH SCHOOL 'B'</h1>
+            <p>Raising leaders, shaping vision and influencing the society through Education and Cultural values</p>
+            <div class="hero-buttons">
+                <a href="#admissions" class="btn btn-primary">Apply Now</a>
+                <a href="#about" class="btn btn-outline">Learn More</a>
+            </div>
+        </div>
+
+    </section>
+
+    <!-- Stats Bar -->
+    <div class="stats-bar">
+        <div class="stat-item">
+            <h3>500+</h3>
+            <p>Students Enrolled</p>
+        </div>
+        <div class="stat-item">
+            <h3>25+</h3>
+            <p>Qualified Teachers</p>
+        </div>
+        <div class="stat-item">
+            <h3>50+</h3>
+            <p>Years of Excellence</p>
+        </div>
+        <div class="stat-item">
+            <h3>95%</h3>
+            <p>BECE Pass Rate</p>
+        </div>
+    </div>
+
+    <!-- About Section -->
+    <section class="about" id="about">
+        <div class="section-header fade-in">
+            <h2>About Our School</h2>
+            <p>Discover the foundation of excellence that has made BAREKESE D/A JHS 'B' a beacon of quality education in
+                the Ashanti Region</p>
+        </div>
+        <div class="about-grid">
+            <div class="about-image fade-in">
+                <img src="https://images.unsplash.com/photo-1503676260728-1c00da094a0b?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80"
+                    alt="School Building">
+            </div>
+            <div class="about-content fade-in">
+                <h3>Building Tomorrow's Leaders Today</h3>
+                <p>Established under the Ghana Education Service, BAREKESE D/A JUNIOR HIGH SCHOOL 'B' has been committed
+                    to providing quality basic education to the children of Barekese and surrounding communities. Our
+                    school combines academic rigor with moral development to create well-rounded individuals.</p>
+                <p>We believe every child deserves access to quality education regardless of background. Our dedicated
+                    teachers work tirelessly to ensure each student reaches their full potential.</p>
+                <div class="values-grid">
+                    <div class="value-card">
+                        <i class="fas fa-book-open"></i>
+                        <h4>Academic Excellence</h4>
+                        <p>Strong foundation in core subjects</p>
+                    </div>
+                    <div class="value-card">
+                        <i class="fas fa-hands-helping"></i>
+                        <h4>Discipline</h4>
+                        <p>Character building and moral values</p>
+                    </div>
+                    <div class="value-card">
+                        <i class="fas fa-running"></i>
+                        <h4>Sports & Arts</h4>
+                        <p>Holistic development approach</p>
+                    </div>
+                    <div class="value-card">
+                        <i class="fas fa-leaf"></i>
+                        <h4>Community</h4>
+                        <p>Strong ties with local stakeholders</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Programs Section -->
+    <section id="programs">
+        <div class="section-header fade-in">
+            <h2>Academic Programs</h2>
+            <p>Comprehensive curriculum designed to meet the standards of the Ghana Education Service and prepare
+                students for the BECE</p>
+        </div>
+        <div class="programs-grid">
+            <div class="program-card fade-in">
+                <div class="program-header">
+                    <i class="fas fa-calculator"></i>
+                    <h3>Mathematics & Science</h3>
+                </div>
+                <div class="program-body">
+                    <ul>
+                        <li><i class="fas fa-check-circle"></i> Core Mathematics</li>
+                        <li><i class="fas fa-check-circle"></i> Integrated Science</li>
+                        <li><i class="fas fa-check-circle"></i> Computing</li>
+                        <li><i class="fas fa-check-circle"></i> Basic Design & Technology</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="program-card fade-in">
+                <div class="program-header">
+                    <i class="fas fa-language"></i>
+                    <h3>Languages & Humanities</h3>
+                </div>
+                <div class="program-body">
+                    <ul>
+                        <li><i class="fas fa-check-circle"></i> English Language</li>
+                        <li><i class="fas fa-check-circle"></i> Ghanaian Language (Twi)</li>
+                        <li><i class="fas fa-check-circle"></i> Social Studies</li>
+                        <li><i class="fas fa-check-circle"></i> Religious & Moral Education</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="program-card fade-in">
+                <div class="program-header">
+                    <i class="fas fa-palette"></i>
+                    <h3>Creative & Practical</h3>
+                </div>
+                <div class="program-body">
+                    <ul>
+                        <li><i class="fas fa-check-circle"></i> Creative Arts & Design</li>
+                        <li><i class="fas fa-check-circle"></i> Physical Education</li>
+                        <li><i class="fas fa-check-circle"></i> Career Technology</li>
+                        <li><i class="fas fa-check-circle"></i> French </li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Staff Section -->
+    <section class="staff" id="staff">
+        <div class="section-header fade-in">
+            <h2>Our Dedicated Staff</h2>
+            <p>Meet the passionate educators committed to shaping the future of our students</p>
+        </div>
+        <div class="staff-grid">
+            <div class="staff-card fade-in">
+                <img src="Head.jpg" alt="Ms. Paulina Acheampong" class="staff-avatar">
+                <h4>Ms. Paulina Acheampong</h4>
+                <div class="role">Headmistress</div>
+                <div class="subject">School Administration</div>
+            </div>
+            <div class="staff-card fade-in">
+                <img src="Grace.jpg" alt="Ms. Grace Okai Afrifa" class="staff-avatar">
+                <h4>Ms. Grace Okai Afrifa</h4>
+                <div class="role">Assistant Head</div>
+                <div class="subject">Academic Affairs</div>
+            </div>
+            <div class="staff-card fade-in">
+                <img src="Ike.jpg" alt="Mr. Isaac Asare" class="staff-avatar">
+                <h4>Mr. Isaac Asare</h4>
+                <div class="role">Senior Teacher</div>
+                <div class="subject">Mathematics</div>
+            </div>
+            <div class="staff-card fade-in">
+                <img src="Kusi.jpg" alt="Mr. Kusi Emmanuel" class="staff-avatar">
+                <h4>Mr. Kusi Emmanuel</h4>
+                <div class="role">Senior Teacher</div>
+                <div class="subject">Science</div>
+            </div>
+            <div class="staff-card fade-in">
+                <img src="Dennis.jpg" alt="Mr. Dennis Amankwaa" class="staff-avatar">
+                <h4>Mr. Dennis Amankwaa</h4>
+                <div class="role">Senior Teacher</div>
+                <div class="subject">English & Literature</div>
+            </div>
+            <div class="staff-card fade-in">
+                <img src="Helena.jpg" alt="Ms. Helena Apawor" class="staff-avatar">
+                <h4>Ms. Helena Apawor</h4>
+                <div class="role">Senior Teacher</div>
+                <div class="subject">Social Studies</div>
+            </div>
+            <div class="staff-card fade-in">
+                <img src="ben.jpg" alt="Mr. Benjamin Akwasi Owusu" class="staff-avatar">
+                <h4>Mr. Benjamin A. Owusu</h4>
+                <div class="role">Senior Teacher</div>
+                <div class="subject">Computing</div>
+            </div>
+            <div class="staff-card fade-in">
+                <img src="Maggi.jpg" alt="Ms. Magaret Addai" class="staff-avatar">
+                <h4>Ms. Margaret Addai</h4>
+                <div class="role">Senior Teacher</div>
+                <div class="subject">Career Technology</div>
+            </div>
+            <div class="staff-card fade-in">
+                <img src="Twumasi.jpg" alt="Mr. Priscilla Twumasi" class="staff-avatar">
+                <h4>Ms. Priscilla Twumasi</h4>
+                <div class="role">Senior Teacher</div>
+                <div class="subject">Creative Arts & Design</div>
+            </div>
+            <div class="staff-card fade-in">
+                <img src="Magd.jpg" alt="Ms. Magdalene Nsiah" class="staff-avatar">
+                <h4>Ms. Magdalene Nsiah</h4>
+                <div class="role">Senior Teacher</div>
+                <div class="subject">French</div>
+            </div>
+            <div class="staff-card fade-in">
+                <img src="rita.jpg" alt="Ms. Rita Ntiriwaa" class="staff-avatar">
+                <h4>Ms. Rita Ntiriwaa</h4>
+                <div class="role">Senior Teacher</div>
+                <div class="subject">Ghanaian Language</div>
+            </div>
+            <div class="staff-card fade-in">
+                <img src="mintah.jpg" alt="Ms. Priscilla Mintah" class="staff-avatar">
+                <h4>Ms. Priscilla Mintah</h4>
+                <div class="role">Senior Teacher</div>
+                <div class="subject">Religious & Moral Education</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Gallery Section -->
+    <section id="gallery">
+        <div class="section-header fade-in">
+            <h2>Student Life</h2>
+            <p>Glimpses of daily activities, events, and achievements at BAREKESE D/A JHS 'B'</p>
+        </div>
+        <div class="gallery-grid">
+            <div class="gallery-item tall fade-in">
+                <img src="logo1.jpg" alt="Traditional Day">
+                <span>Traditional Day</span>
+            </div>
+            <div class="gallery-item fade-in">
+                <img src="logo5.jpg" alt="Students Election Day">
+                <span>Group Studies</span>
+            </div>
+            <div class="gallery-item fade-in">
+                <img src="logo4.jpg" alt="Library">
+                <span>Group Students</span>
+            </div>
+            <div class="gallery-item wide fade-in">
+                <img src="logo7.jpg" alt="Student Election Day">
+                <span>Student Election Day</span>
+            </div>
+            <div class="gallery-item fade-in">
+                <img src="logo10.jpg" alt="Sports">
+                <span>Sports Day</span>
+            </div>
+            <div class="gallery-item fade-in">
+                <img src="logo9.jpg" alt="Reading">
+                <span>Reading Club</span>
+            </div>
+            <div class="gallery-item wide fade-in">
+                <img src="logo8.jpg" alt="Cultural Activities">
+                <span>Cultural Activities</span>
+            </div>
+            <div class="Video Container">
+                <video width="100%" controls>
+                    <source src="school_video.mp4" Your browser does not support </video>
+            </div>
+    </section>
+
+    <!-- Admissions Section -->
+    <section class="admissions" id="admissions">
+        <div class="section-header fade-in">
+            <h2>Admissions</h2>
+            <p>Join our community of learners. The admission process is simple and straightforward</p>
+        </div>
+        <div class="admissions-grid">
+            <div class="admissions-content fade-in">
+                <h3>How to Apply</h3>
+                <p>We welcome all students who have completed primary school education and are ready to embark on their
+                    junior high school journey. Follow these simple steps to enroll:</p>
+                <div class="timeline">
+                    <div class="timeline-item">
+                        <div class="timeline-number">1</div>
+                        <div class="timeline-text">
+                            <h4>Visit the school</h4>
+                            <p>Visit the school office during the admission period
+                            </p>
+                        </div>
+                    </div>
+                    <div class="timeline-item">
+                        <div class="timeline-number">2</div>
+                        <div class="timeline-text">
+                            <h4>Complete</h4>
+                            <p>Fill in all required details and attach necessary documents (birth certificate, previous
+                                school records)</p>
+                        </div>
+                    </div>
+                    <div class="timeline-item">
+                        <div class="timeline-number">3</div>
+                        <div class="timeline-text">
+                            <h4>Entrance Assessment</h4>
+                            <p>Attend the placement test to determine the appropriate class level</p>
+                        </div>
+                    </div>
+                    <div class="timeline-item">
+                        <div class="timeline-number">4</div>
+                        <div class="timeline-text">
+                            <h4>Enrollment</h4>
+                            <p>Complete registration.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="admissions-form fade-in">
+                <h3 style="margin-bottom: 1.5rem; color: var(--primary);">Parent Information Form</h3>
+                <form id="admissionForm">
+                    <form id="parentForm">
+                        <div class="form-group">
+                            <label>Parent/Guardian Full Name *</label>
+                            <input type="text" name="parentName" required>
+                        </div>
+
+                        <div class="form-group">
+                            <label>Email Address *</label>
+                            <input type="email" name="email" required>
+                        </div>
+
+                        <div class="form-group">
+                            <label>Phone Number *</label>
+                            <input type="tel" name="phone" required>
+                        </div>
+
+                        <div class="form-group">
+                            <label>Child's Full Name *</label>
+                            <input type="text" name="childName" required>
+                        </div>
+
+                        <div class="form-group">
+                            <label>Child's Grade/Class *</label>
+                            <select name="grade" required>
+                                <option value="">Select Grade</option>
+                                <option value="JHS 1">JHS 1</option>
+                                <option value="JHS 2">JHS 2</option>
+                                <option value="JHS 3">JHS 3</option>
+                                <option value="Transfer Student">Transfer Student</option>
+                            </select>
+                        </div>
+
+                        <div class="form-group">
+                            <label>Emergency Contact Number</label>
+                            <input type="tel" name="emergencyContact">
+                        </div>
+
+                        <div class="form-group">
+                            <label>Home Address</label>
+                            <textarea name="address" rows="3"></textarea>
+                        </div>
+
+                        <div style="text-align: center;">
+                            <button type="submit" style="
+                                background-color: blue;
+                                color: yellow;
+                                padding: 12px 30px;
+                                border: none;
+                                border-radius: 5px;
+                                font-size: 16px;
+                                cursor: pointer;
+                                ">Submit</button>
+                        </div>
+                        <p class="success" id="successMsg">Thank you! Your information has been submitted.</p>
+                    </form>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact">
+        <div class="section-header fade-in">
+            <h2>Contact Us</h2>
+            <p>Get in touch with us for any inquiries, visits, or partnership opportunities</p>
+        </div>
+        <div class="contact-grid">
+            <div class="contact-info fade-in">
+                <h3>We'd Love to Hear From You</h3>
+                <p>Whether you have questions about admissions, academics, or want to schedule a visit to our campus,
+                    our team is ready to assist you.</p>
+                <div class="contact-details">
+                    <div class="contact-item">
+                        <i class="fas fa-map-marker-alt"></i>
+                        <div>
+                            <h4>School Address</h4>
+                            <p>Barekese, Atwima Nwabiagya North District<br>Ashanti Region, Ghana</p>
+                        </div>
+                    </div>
+                    <div class="contact-item">
+                        <i class="fas fa-phone"></i>
+                        <div>
+                            <h4>Phone Numbers</h4>
+                            <p>+233 24 427 6381 (Office)<br>+233 24 427 6381 (Headmaster)</p>
+                        </div>
+                    </div>
+                    <div class="contact-item">
+                        <i class="fas fa-envelope"></i>
+                        <div>
+                            <h4>Email Address</h4>
+                            <p>barekesejhsb@gmail.com<br>Pacheampong805@gmail.com</p>
+                        </div>
+                    </div>
+                    <div class="contact-item">
+                        <i class="fas fa-clock"></i>
+                        <div>
+                            <h4>Office Hours</h4>
+                            <p>Monday - Friday: 7:30 AM - 3:30 PM</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="map-container fade-in">
+                <a href="https://maps.google.com/?q=Barekese,Ashanti+Region,Ghana" target="_blank">
+                    <iframe
+                        src="https://www.google.com/maps/embed?pb=!1m16!1m12!1m3!1d3961.34630912601!2d-1.730426414456928!3d6.849024949652169!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!2m1!1sBAREKESE%20JHS%20B!5e0!3m2!1sen!2sgh!4v1780087834799!5m2!1sen!2sgh"
+                        width="100%" height="400" style="border:0; border-radius: 10px; pointer-events:none;"
+                        allowfullscreen="" loading="lazy">
+                    </iframe>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Newsletter -->
+    <section class="newsletter">
+        <h2>Stay Updated</h2>
+        <p>Subscribe to our newsletter to receive updates on school events, academic calendars, and important
+            announcements</p>
+        <form class="newsletter-form" id="newsletterForm">
+            <input type="email" placeholder="Enter your email address" required>
+            <button type="submit" class="btn">Subscribe</button>
+        </form>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="footer-grid">
+            <div class="footer-brand">
+                <h3>BAREKESE D/A JHS 'B'</h3>
+                <p>Committed to providing quality basic education and developing well-rounded individuals who will
+                    contribute positively to society. Together with parents and the community, we build the foundation
+                    for a brighter future.</p>
+                <div class="social-links">
+                    <a href="https://www.facebook.com/profile.php?id=61561660419248" target="_blank"><i
+                            class="fab fa-facebook-f"></i></a>
+                    <a href="#"><i class="fab fa-twitter"></i></a>
+                    <a href="#"><i class="fab fa-instagram"></i></a>
+                    <a href="#"><i class="fab fa-youtube"></i></a>
+                </div>
+            </div>
+            <div class="footer-links">
+                <h4>Quick Links</h4>
+                <ul>
+                    <li><a href="#home">Home</a></li>
+                    <li><a href="#about">About Us</a></li>
+                    <li><a href="#programs">Programs</a></li>
+                    <li><a href="#admissions">Admissions</a></li>
+                    <li><a href="#contact">Contact</a></li>
+                </ul>
+            </div>
+            <div class="footer-links">
+                <h4>Resources</h4>
+                <ul>
+                    <li><a href="#">Academic Calendar</a></li>
+                    <li><a href="#">Examination Timetable</a></li>
+                    <li><a href="#">School Fees</a></li>
+                    <li><a href="#">BECE Results</a></li>
+                    <li><a href="#">News & Events</a></li>
+                </ul>
+            </div>
+            <div class="footer-links">
+                <h4>Legal</h4>
+                <ul>
+                    <li><a href="#">Privacy Policy</a></li>
+                    <li><a href="#">Terms of Use</a></li>
+                    <li><a href="#">Cookie Policy</a></li>
+                    <li><a href="#">Accessibility</a></li>
+                </ul>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p> 2026 BAREKESE D/A Junior High School 'B'. All rights reserved. | Ghana Education Service</p>
+        </div>
+    </footer>
+
+    <!-- Toast Notification -->
+    <div class="toast" id="toast">Message sent successfully!</div>
+
+    <script>
+        // Mobile Menu Toggle
+        const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+        const navLinks = document.getElementById('navLinks');
+
+        mobileMenuBtn.addEventListener('click', () => {
+            navLinks.classList.toggle('active');
+            mobileMenuBtn.innerHTML = navLinks.classList.contains('active')
+                ? '<i class="fas fa-times"></i>'
+                : '<i class="fas fa-bars"></i>';
+        });
+
+        // Close mobile menu on link click
+        document.querySelectorAll('.nav-links a').forEach(link => {
+            link.addEventListener('click', () => {
+                navLinks.classList.remove('active');
+                mobileMenuBtn.innerHTML = '<i class="fas fa-bars"></i>';
+            });
+        });
+
+        // Navbar scroll effect
+        window.addEventListener('scroll', () => {
+            const navbar = document.querySelector('.navbar');
+            if (window.scrollY > 50) {
+                navbar.style.boxShadow = '0 2px 30px rgba(0,0,0,0.15)';
+            } else {
+                navbar.style.boxShadow = '0 2px 20px rgba(0,0,0,0.1)';
+            }
+        });
+
+        // Smooth scroll
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+
+        // Intersection Observer for fade-in animations
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.fade-in').forEach(el => observer.observe(el));
+
+        // Form submissions
+        function showToast(message) {
+            const toast = document.getElementById('toast');
+            toast.textContent = message;
+            toast.classList.add('show');
+            setTimeout(() => toast.classList.remove('show'), 3000);
+        }
+
+        document.getElementById('admissionForm').addEventListener('submit', (e) => {
+            e.preventDefault();
+            showToast('Thank you! We will contact you soon.');
+            e.target.reset();
+        });
+
+        document.getElementById('newsletterForm').addEventListener('submit', (e) => {
+            e.preventDefault();
+            showToast('Successfully subscribed to newsletter!');
+            e.target.reset();
+        });
+
+        // Stats counter animation
+        function animateStats() {
+            const stats = document.querySelectorAll('.stat-item h3');
+            stats.forEach(stat => {
+                const target = parseInt(stat.textContent);
+                const suffix = stat.textContent.replace(/[0-9]/g, '');
+                let current = 0;
+                const increment = target / 50;
+                const timer = setInterval(() => {
+                    current += increment;
+                    if (current >= target) {
+                        stat.textContent = target + suffix;
+                        clearInterval(timer);
+                    } else {
+                        stat.textContent = Math.floor(current) + suffix;
+                    }
+                }, 30);
+            });
+        }
+
+        // Trigger stats animation when visible
+        const statsObserver = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    animateStats();
+                    statsObserver.unobserve(entry.target);
+                }
+            });
+        }, { threshold: 0.5 });
+
+        const statsBar = document.querySelector('.stats-bar');
+        if (statsBar) statsObserver.observe(statsBar);
+
+        let index = 0;
+        const slides = document.querySelectorAll('.slide');
+
+        function showSlides() {
+            slides[index].classList.remove('active');
+            slides[index].style.opacity = 0;
+            index = (index + 1) % slides.length;
+            slides[index].style.display = 'block';
+            setTimeout(() => {
+                slides[index].style.opacity = 1;
+                slides[index].classList.add('active');
+            }, 50);
+        }
+
+        slides.forEach((s, i) => {
+            s.style.display = i === 0 ? 'block' : 'none';
+            s.style.opacity = i === 0 ? 1 : 0;
+            s.style.transition = 'opacity 1.5s ease-in-out';
+        });
+
+        setInterval(showSlides, 3000);
+
+        <!-- Option A: Submit to Formspree (Easiest) -->
+        document.getElementById('parentForm').addEventListener('submit', function (e) {
+            e.preventDefault();
+
+            // Using Formspree - replace with your form ID
+            fetch('https://formspree.io/f/xvzylkav', {
+                method: 'POST',
+                body: new FormData(this),
+                headers: { 'Accept': 'application/json' }
+            })
+                .then(response => {
+                    if (response.ok) {
+                        document.getElementById('successMsg').style.display = 'block';
+                        this.reset();
+                    }
+                });
+        });
+    </script>
+</body>
+
+</html>
